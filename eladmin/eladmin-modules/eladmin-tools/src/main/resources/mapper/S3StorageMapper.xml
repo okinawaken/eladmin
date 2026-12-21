@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="vip.eladmin.tools.mapper.S3StorageMapper">
+
+    <!-- S3 云存储基础结果映射 -->
+    <resultMap id="BaseResultMap" type="vip.eladmin.tools.model.entity.S3Storage">
+        <id column="storage_id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="bucket" property="bucket"/>
+        <result column="suffix" property="suffix"/>
+        <result column="type" property="type"/>
+        <result column="mime_type" property="mimeType"/>
+        <result column="size" property="size"/>
+        <result column="object_key" property="objectKey"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 通用查询列 -->
+    <sql id="Base_Column_List">
+        storage_id, name, bucket, suffix, type, mime_type, size, object_key, create_by, update_by, create_time, update_time
+    </sql>
+
+    <!-- 按模糊关键词和创建时间范围分页/全量查询 S3 存储记录 -->
+    <select id="findAll" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from tool_s3_storage
+        <where>
+            <if test="criteria.blurry != null and criteria.blurry != ''">
+                and (
+                    name like concat('%',#{criteria.blurry},'%')
+                    or bucket like concat('%',#{criteria.blurry},'%')
+                    or suffix like concat('%',#{criteria.blurry},'%')
+                    or type like concat('%',#{criteria.blurry},'%')
+                    or create_by like concat('%',#{criteria.blurry},'%')
+                )
+            </if>
+            <if test="criteria.createTime != null and criteria.createTime.size() >= 2">
+                and create_time between #{criteria.createTime[0]} and #{criteria.createTime[1]}
+            </if>
+        </where>
+        order by storage_id desc
+    </select>
+</mapper>
