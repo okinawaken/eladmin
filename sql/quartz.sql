@@ -1,8 +1,8 @@
 SET @quartz_init_foreign_key_checks = @@session.FOREIGN_KEY_CHECKS;
 SET SESSION FOREIGN_KEY_CHECKS = 0;
 
-DROP TABLE IF EXISTS qrtz_job_details;
-CREATE TABLE qrtz_job_details (
+DROP TABLE IF EXISTS `qrtz_job_details`;
+CREATE TABLE `qrtz_job_details` (
   sched_name VARCHAR(120) NOT NULL,
   job_name VARCHAR(200) NOT NULL,
   job_group VARCHAR(200) NOT NULL,
@@ -18,8 +18,8 @@ CREATE TABLE qrtz_job_details (
   INDEX idx_qrtz_j_grp (sched_name, job_group)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_triggers;
-CREATE TABLE qrtz_triggers (
+DROP TABLE IF EXISTS `qrtz_triggers`;
+CREATE TABLE `qrtz_triggers` (
   sched_name VARCHAR(120) NOT NULL,
   trigger_name VARCHAR(200) NOT NULL,
   trigger_group VARCHAR(200) NOT NULL,
@@ -38,7 +38,7 @@ CREATE TABLE qrtz_triggers (
   job_data BLOB NULL,
   PRIMARY KEY (sched_name, trigger_name, trigger_group),
   FOREIGN KEY (sched_name, job_name, job_group)
-    REFERENCES qrtz_job_details (sched_name, job_name, job_group),
+    REFERENCES `qrtz_job_details` (sched_name, job_name, job_group),
   INDEX idx_qrtz_t_j (sched_name, job_name, job_group),
   INDEX idx_qrtz_t_jg (sched_name, job_group),
   INDEX idx_qrtz_t_c (sched_name, calendar_name),
@@ -53,8 +53,8 @@ CREATE TABLE qrtz_triggers (
   INDEX idx_qrtz_t_nft_st_misfire_grp (sched_name, misfire_instr, next_fire_time, trigger_group, trigger_state)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_simple_triggers;
-CREATE TABLE qrtz_simple_triggers (
+DROP TABLE IF EXISTS `qrtz_simple_triggers`;
+CREATE TABLE `qrtz_simple_triggers` (
   sched_name VARCHAR(120) NOT NULL,
   trigger_name VARCHAR(200) NOT NULL,
   trigger_group VARCHAR(200) NOT NULL,
@@ -63,11 +63,11 @@ CREATE TABLE qrtz_simple_triggers (
   times_triggered BIGINT(10) NOT NULL,
   PRIMARY KEY (sched_name, trigger_name, trigger_group),
   FOREIGN KEY (sched_name, trigger_name, trigger_group)
-    REFERENCES qrtz_triggers (sched_name, trigger_name, trigger_group)
+    REFERENCES `qrtz_triggers` (sched_name, trigger_name, trigger_group)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_cron_triggers;
-CREATE TABLE qrtz_cron_triggers (
+DROP TABLE IF EXISTS `qrtz_cron_triggers`;
+CREATE TABLE `qrtz_cron_triggers` (
   sched_name VARCHAR(120) NOT NULL,
   trigger_name VARCHAR(200) NOT NULL,
   trigger_group VARCHAR(200) NOT NULL,
@@ -75,11 +75,11 @@ CREATE TABLE qrtz_cron_triggers (
   time_zone_id VARCHAR(80),
   PRIMARY KEY (sched_name, trigger_name, trigger_group),
   FOREIGN KEY (sched_name, trigger_name, trigger_group)
-    REFERENCES qrtz_triggers (sched_name, trigger_name, trigger_group)
+    REFERENCES `qrtz_triggers` (sched_name, trigger_name, trigger_group)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_simprop_triggers;
-CREATE TABLE qrtz_simprop_triggers (
+DROP TABLE IF EXISTS `qrtz_simprop_triggers`;
+CREATE TABLE `qrtz_simprop_triggers` (
   sched_name VARCHAR(120) NOT NULL,
   trigger_name VARCHAR(200) NOT NULL,
   trigger_group VARCHAR(200) NOT NULL,
@@ -96,11 +96,11 @@ CREATE TABLE qrtz_simprop_triggers (
   bool_prop_2 VARCHAR(1) NULL,
   PRIMARY KEY (sched_name, trigger_name, trigger_group),
   FOREIGN KEY (sched_name, trigger_name, trigger_group)
-    REFERENCES qrtz_triggers (sched_name, trigger_name, trigger_group)
+    REFERENCES `qrtz_triggers` (sched_name, trigger_name, trigger_group)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_blob_triggers;
-CREATE TABLE qrtz_blob_triggers (
+DROP TABLE IF EXISTS `qrtz_blob_triggers`;
+CREATE TABLE `qrtz_blob_triggers` (
   sched_name VARCHAR(120) NOT NULL,
   trigger_name VARCHAR(200) NOT NULL,
   trigger_group VARCHAR(200) NOT NULL,
@@ -108,26 +108,26 @@ CREATE TABLE qrtz_blob_triggers (
   PRIMARY KEY (sched_name, trigger_name, trigger_group),
   INDEX (sched_name, trigger_name, trigger_group),
   FOREIGN KEY (sched_name, trigger_name, trigger_group)
-    REFERENCES qrtz_triggers (sched_name, trigger_name, trigger_group)
+    REFERENCES `qrtz_triggers` (sched_name, trigger_name, trigger_group)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_calendars;
-CREATE TABLE qrtz_calendars (
+DROP TABLE IF EXISTS `qrtz_calendars`;
+CREATE TABLE `qrtz_calendars` (
   sched_name VARCHAR(120) NOT NULL,
   calendar_name VARCHAR(200) NOT NULL,
   calendar BLOB NOT NULL,
   PRIMARY KEY (sched_name, calendar_name)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_paused_trigger_grps;
-CREATE TABLE qrtz_paused_trigger_grps (
+DROP TABLE IF EXISTS `qrtz_paused_trigger_grps`;
+CREATE TABLE `qrtz_paused_trigger_grps` (
   sched_name VARCHAR(120) NOT NULL,
   trigger_group VARCHAR(200) NOT NULL,
   PRIMARY KEY (sched_name, trigger_group)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_fired_triggers;
-CREATE TABLE qrtz_fired_triggers (
+DROP TABLE IF EXISTS `qrtz_fired_triggers`;
+CREATE TABLE `qrtz_fired_triggers` (
   sched_name VARCHAR(120) NOT NULL,
   entry_id VARCHAR(95) NOT NULL,
   trigger_name VARCHAR(200) NOT NULL,
@@ -150,8 +150,8 @@ CREATE TABLE qrtz_fired_triggers (
   INDEX idx_qrtz_ft_tg (sched_name, trigger_group)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_scheduler_state;
-CREATE TABLE qrtz_scheduler_state (
+DROP TABLE IF EXISTS `qrtz_scheduler_state`;
+CREATE TABLE `qrtz_scheduler_state` (
   sched_name VARCHAR(120) NOT NULL,
   instance_name VARCHAR(200) NOT NULL,
   last_checkin_time BIGINT(13) NOT NULL,
@@ -159,8 +159,8 @@ CREATE TABLE qrtz_scheduler_state (
   PRIMARY KEY (sched_name, instance_name)
 ) ENGINE = InnoDB;
 
-DROP TABLE IF EXISTS qrtz_locks;
-CREATE TABLE qrtz_locks (
+DROP TABLE IF EXISTS `qrtz_locks`;
+CREATE TABLE `qrtz_locks` (
   sched_name VARCHAR(120) NOT NULL,
   lock_name VARCHAR(40) NOT NULL,
   PRIMARY KEY (sched_name, lock_name)

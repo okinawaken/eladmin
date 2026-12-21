@@ -10,10 +10,6 @@
     <artifactId>eladmin-tools</artifactId>
     <name>工具模块</name>
 
-    <properties>
-        <alipay.version>4.40.1107.ALL</alipay.version>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>vip.eladmin</groupId>
@@ -30,14 +26,12 @@
         <dependency>
             <groupId>com.alipay.sdk</groupId>
             <artifactId>alipay-sdk-java</artifactId>
-            <version>${alipay.version}</version>
         </dependency>
 
         <!--amazon s3 依赖-->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>s3</artifactId>
-            <version>2.30.13</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>

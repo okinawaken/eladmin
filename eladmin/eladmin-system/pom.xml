@@ -10,10 +10,6 @@
     <artifactId>eladmin-system</artifactId>
     <name>核心模块</name>
 
-    <properties>
-        <jjwt.version>0.11.5</jjwt.version>
-    </properties>
-
     <dependencies>
         <!-- 公共底座模块 -->
         <dependency>
@@ -25,17 +21,14 @@
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-api</artifactId>
-            <version>${jjwt.version}</version>
         </dependency>
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-impl</artifactId>
-            <version>${jjwt.version}</version>
         </dependency>
         <dependency>
             <groupId>io.jsonwebtoken</groupId>
             <artifactId>jjwt-jackson</artifactId>
-            <version>${jjwt.version}</version>
         </dependency>
     </dependencies>
 </project>
